@@ -73,11 +73,10 @@ export default function Club() {
 
       // Check 1: Twitter Whitelist - check if authenticated user's Twitter is whitelisted
       if (twitterHandle) {
-        const { data: whitelistData } = await supabase
-          .from("twitter_whitelist")
-          .select("*")
-          .ilike("twitter_handle", twitterHandle)
-          .maybeSingle();
+        const { data: whitelistRows } = await (supabase as any).rpc("guest_list_lookup", {
+          p_handle: twitterHandle,
+        });
+        const whitelistData = whitelistRows?.[0] ?? null;
 
         console.log("Twitter whitelist check:", { twitterHandle, whitelistData });
 

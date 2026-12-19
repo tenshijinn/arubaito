@@ -114,11 +114,9 @@ Deno.serve(async (req) => {
       let whitelistEntry = null;
       
       if (!skipWhitelistCheck) {
-        const { data: whitelistData, error: whitelistError } = await supabase
-          .from('twitter_whitelist')
-          .select('*')
-          .ilike('twitter_handle', userData.data.username)
-          .maybeSingle();
+        const { data: whitelistRows, error: whitelistError } = await supabase
+          .rpc('guest_list_lookup', { p_handle: userData.data.username });
+        const whitelistData = whitelistRows?.[0] ?? null;
 
         if (whitelistError) {
           console.error('Whitelist check error:', whitelistError);

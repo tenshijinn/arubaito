@@ -114,16 +114,20 @@ const JobAccordion = ({
       let cv_filename: string | undefined;
       let cv_content_type: string | undefined;
       if (cv) {
-        const safe = cv.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const path = `${job.id}/${Date.now()}-${safe}`;
+        const { data: slot, error: slotErr } = await supabase.functions.invoke(
+          "careers-cv-upload-url",
+          { body: { job_id: job.id, filename: cv.name } },
+        );
+        if (slotErr || !slot?.path || !slot?.token) {
+          throw new Error("CV upload failed: could not prepare upload");
+        }
         const { error: upErr } = await supabase.storage
           .from("rei-contributor-files")
-          .upload(path, cv, {
+          .uploadToSignedUrl(slot.path, slot.token, cv, {
             contentType: cv.type || "application/octet-stream",
-            upsert: false,
           });
         if (upErr) throw new Error(`CV upload failed: ${upErr.message}`);
-        cv_path = path;
+        cv_path = slot.path;
         cv_filename = cv.name;
         cv_content_type = cv.type;
       }
@@ -302,15 +306,11 @@ const Careers = () => {
 
   const loadCounts = async () => {
     const next: Record<string, number> = {};
-    await Promise.all(
-      PLACEHOLDER_JOBS.map(async (j) => {
-        const { count } = await supabase
-          .from("careers_applications")
-          .select("*", { count: "exact", head: true })
-          .eq("job_id", j.id);
-        next[j.id] = count || 0;
-      })
-    );
+    PLACEHOLDER_JOBS.forEach((j) => { next[j.id] = 0; });
+    const { data } = await (supabase as any).rpc("careers_application_counts");
+    (data as { job_id: string; application_count: number }[] | null)?.forEach((row) => {
+      if (row.job_id in next) next[row.job_id] = Number(row.application_count) || 0;
+    });
     setCounts(next);
   };
 

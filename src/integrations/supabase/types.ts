@@ -1580,6 +1580,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      careers_application_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          application_count: number
+          job_id: string
+        }[]
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -1591,6 +1598,13 @@ export type Database = {
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
+      }
+      guest_list_lookup: {
+        Args: { p_handle: string }
+        Returns: {
+          twitter_handle: string
+          verification_type: Database["public"]["Enums"]["verification_type"]
+        }[]
       }
       has_role: {
         Args: {
@@ -1621,6 +1635,7 @@ export type Database = {
         }
         Returns: number
       }
+      ns_quiz_has_attempt: { Args: { p_fingerprint: string }; Returns: boolean }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {

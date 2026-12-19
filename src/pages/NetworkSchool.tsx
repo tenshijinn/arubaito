@@ -145,13 +145,11 @@ export default function NetworkSchool() {
           setIsAuthenticating(false);
 
           // Check fingerprint after successful auth
-          const { data: attemptData } = await supabase
-            .from("ns_quiz_attempts")
-            .select("id, passed, score")
-            .eq("device_fingerprint", fp)
-            .limit(1);
+          const { data: hasAttempt } = await (supabase as any).rpc("ns_quiz_has_attempt", {
+            p_fingerprint: fp,
+          });
 
-          if (attemptData && attemptData.length > 0) {
+          if (hasAttempt === true) {
             setPhase("blocked");
           } else {
             setPhase("intro");
@@ -169,13 +167,11 @@ export default function NetworkSchool() {
       }
 
       // Normal load — check fingerprint
-      const { data: attemptData } = await supabase
-        .from("ns_quiz_attempts")
-        .select("id, passed, score")
-        .eq("device_fingerprint", fp)
-        .limit(1);
+      const { data: hasAttempt } = await (supabase as any).rpc("ns_quiz_has_attempt", {
+            p_fingerprint: fp,
+          });
 
-      if (attemptData && attemptData.length > 0) {
+      if (hasAttempt === true) {
         setPhase("blocked");
       } else {
         setPhase("intro");

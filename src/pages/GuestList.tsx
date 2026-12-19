@@ -125,7 +125,7 @@ const GuestList = () => {
     setSubmitted(false);
     try {
       // Step 1: Check direct whitelist
-      const { data, error } = await supabase.from("twitter_whitelist").select("id").ilike("twitter_handle", cleaned).limit(1);
+      const { data, error } = await (supabase as any).rpc("guest_list_lookup", { p_handle: cleaned });
       if (error) throw error;
 
       if (data && data.length > 0) {

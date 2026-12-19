@@ -218,12 +218,12 @@
   .right::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(10,10,10,.45),rgba(10,10,10,.12))}
   .right>*{position:relative}
   .logo{width:clamp(96px,9vw,132px);height:auto;opacity:.92;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}
-  .wl{position:absolute;top:22px;right:28px;text-align:right;color:var(--ag-bg)}
+  .wl{position:absolute;top:26px;right:36px;text-align:right;color:#181818;z-index:3}
   .wl .cap{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
   .bar{display:flex;gap:3px;justify-content:flex-end;margin:10px 0 8px}
-  .bar i{width:6px;height:14px;border-radius:2px;border:1px solid rgba(243,234,217,.45)}
-  .bar i.f{background:var(--ag-bg);border-color:var(--ag-bg)}
-  .pill{display:inline-block;font-size:12px;border:1px solid rgba(243,234,217,.45);border-radius:99px;padding:3px 10px}
+  .bar i{width:6px;height:14px;border-radius:2px;border:1px solid rgba(24,24,24,.45)}
+  .bar i.f{background:#181818;border-color:#181818}
+  .pill{display:inline-block;font-size:12px;border:1px solid rgba(24,24,24,.45);border-radius:99px;padding:3px 10px}
   .club{position:absolute;z-index:2;left:calc(50% + 42px);bottom:122px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
     color:var(--ag-bg);text-align:center;white-space:nowrap;text-shadow:0 1px 12px rgba(0,0,0,.5)}
   .club span:first-child{font-size:12px;letter-spacing:.24em;text-transform:uppercase}

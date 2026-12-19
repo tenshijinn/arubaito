@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arubaito — Private Members Network Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/homepage/design.css">
+</head>
+<body>
+<section class="hero">
+
+  <div class="left" id="left" role="tablist" aria-orientation="vertical" aria-label="Arubaito sections">
+    <svg class="stack" id="stack" aria-hidden="true"></svg>
+    <div class="grain" id="grain"></div>
+    <button class="tab" role="tab" data-id="jobs" id="tab-jobs" aria-controls="panel-jobs"     data-c="#f3ead9"><span class="nm">jobs</span></button>
+    <button class="tab" role="tab" data-id="about" id="tab-about" aria-controls="panel-about"    data-c="#ece1d5"><span class="nm">about</span></button>
+    <button class="tab" role="tab" data-id="features" id="tab-features" aria-controls="panel-features" data-c="#e4e4d8"><span class="nm">features</span></button>
+    <button class="tab" role="tab" data-id="members" id="tab-members" aria-controls="panel-members"  data-c="#ebe2cf"><span class="nm">members</span></button>
+    <button class="tab" role="tab" data-id="ikigai" id="tab-ikigai" aria-controls="panel-ikigai"   data-c="#efe0d7"><span class="nm">ikigai</span></button>
+    <button class="tab" role="tab" data-id="events" id="tab-events" aria-controls="panel-events"   data-c="#e3e1db"><span class="nm">events</span></button>
+    <div class="pane jobs on" data-id="jobs" role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs">
+      <div class="tagline"><span class="l1">Connecting <em id="tA"></em></span><span class="l2">to <em id="tB"></em></span><span class="sub">Find Meaningful Work in the World Wide Web3</span></div>
+      <div class="globe-slot"><arubaito-globe src="/homepage/jobs.json" speed="4" geo="off"></arubaito-globe></div>
+    </div>
+    <div class="pane about" data-id="about" role="tabpanel" id="panel-about" aria-labelledby="tab-about">
+      <div class="ptitle abs">About</div>
+      <div class="about-wrap">
+        <h2 class="rot" aria-live="off"><span>because </span><span class="tk" id="tk">$BTC</span><span> is hope</span></h2>
+        <div class="mani" id="mani">
+          <span class="cap">Manifesto</span>
+          <div class="mani-body">
+            <p>We've built an environment for teams to do meaningful work, because crypto is <strong>hope</strong>.<button class="more" id="more" aria-expanded="false">more</button></p>
+            <div class="mani-more" id="maniMore"><div>
+              <p>On the outside crypto looks like preposterous perps, memes with misdemeanours, prediction market moguls and rehypothicated token yield that makes 2008's MBS wrappers look like chewing gum wrappers. But the truth is, all the madness are merely expressions of freedom thanks to an economy born out of open blockchain finance.</p>
+              <p>The <strong>hope</strong> for the daughter of a farmer in a remote Filipino village can access the same yield as a Quant in a NYC skyscraper. Crypto's immutable rules means we can finally build societies on unshifting standards immune from regime shifts, insiders or majority holders.</p>
+              <p>Helping builders in the crypto industry is what gives us <strong>meaning</strong>. We built Arubaito to support teams who are doing <strong>meaning</strong>ful work.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pane features" data-id="features" role="tabpanel" id="panel-features" aria-labelledby="tab-features">
+      <div class="ptitle">Features</div>
+      <div class="fgrid">
+        <article class="fbox"><svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 6 L114 60 L60 114 L6 60 Z"/><path pathLength="1" d="M33 33 H87 V87 H33 Z"/><path pathLength="1" d="M60 33 L87 60 L60 87 L33 60 Z"/><path pathLength="1" d="M47 47 H73 V73 H47 Z"/><path class="acc" d="M60 54 C60.6 59.4 60.6 59.4 66 60 C60.6 60.6 60.6 60.6 60 66 C59.4 60.6 59.4 60.6 54 60 C59.4 59.4 59.4 59.4 60 54Z"/></svg><div class="ft"><h4>CV Profile</h4><p>Your CV, verified on-chain.</p></div></article>
+        <article class="fbox"><svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="52"/><ellipse pathLength="1" cx="60" cy="60" rx="22" ry="52"/><path pathLength="1" d="M8 60 H112"/><path pathLength="1" d="M16 34 H104"/><path pathLength="1" d="M16 86 H104"/><path pathLength="1" d="M60 8 V112"/><path class="acc" d="M82 38 C82.6 43.4 82.6 43.4 88 44 C82.6 44.6 82.6 44.6 82 50 C81.4 44.6 81.4 44.6 76 44 C81.4 43.4 81.4 43.4 82 38Z"/></svg><div class="ft"><h4>Web3 Jobs</h4><p>Bluechip crypto jobs, live on the globe.</p></div></article>
+        <article class="fbox"><svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="42" cy="42" r="30"/><circle pathLength="1" cx="78" cy="42" r="30"/><circle pathLength="1" cx="42" cy="78" r="30"/><circle pathLength="1" cx="78" cy="78" r="30"/><path class="acc" d="M60 54 C60.6 59.4 60.6 59.4 66 60 C60.6 60.6 60.6 60.6 60 66 C59.4 60.6 59.4 60.6 54 60 C59.4 59.4 59.4 59.4 60 54Z"/></svg><div class="ft"><h4>Club</h4><p>Exclusive Events &amp; Services</p></div></article>
+        <article class="fbox"><svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="52"/><circle pathLength="1" cx="60" cy="77" r="35"/><circle pathLength="1" cx="60" cy="91" r="21"/><circle pathLength="1" cx="60" cy="104" r="8"/><path class="acc" d="M60 19 C60.6 24.4 60.6 24.4 66 25 C60.6 25.6 60.6 25.6 60 31 C59.4 25.6 59.4 25.6 54 25 C59.4 24.4 59.4 24.4 60 19Z"/></svg><div class="ft"><h4>zkPFP</h4><p>Dox yourself privately, anon.</p><a class="cta mini" href="https://zkprof.xyz" target="_blank" rel="noopener">Mint zkPFP ↗</a></div></article>
+        <article class="fbox wide"><svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M98.0 60.0 L114.0 60.0"/><path pathLength="1" d="M95.1 74.5 L109.9 80.7"/><path pathLength="1" d="M86.9 86.9 L98.2 98.2"/><path pathLength="1" d="M74.5 95.1 L80.7 109.9"/><path pathLength="1" d="M60.0 98.0 L60.0 114.0"/><path pathLength="1" d="M45.5 95.1 L39.3 109.9"/><path pathLength="1" d="M33.1 86.9 L21.8 98.2"/><path pathLength="1" d="M24.9 74.5 L10.1 80.7"/><path pathLength="1" d="M22.0 60.0 L6.0 60.0"/><path pathLength="1" d="M24.9 45.5 L10.1 39.3"/><path pathLength="1" d="M33.1 33.1 L21.8 21.8"/><path pathLength="1" d="M45.5 24.9 L39.3 10.1"/><path pathLength="1" d="M60.0 22.0 L60.0 6.0"/><path pathLength="1" d="M74.5 24.9 L80.7 10.1"/><path pathLength="1" d="M86.9 33.1 L98.2 21.8"/><path pathLength="1" d="M95.1 45.5 L109.9 39.3"/><path pathLength="1" d="M71.8 62.3 L83.5 64.7"/><path pathLength="1" d="M70.0 66.7 L80.0 73.3"/><path pathLength="1" d="M66.7 70.0 L73.3 80.0"/><path pathLength="1" d="M62.3 71.8 L64.7 83.5"/><path pathLength="1" d="M57.7 71.8 L55.3 83.5"/><path pathLength="1" d="M53.3 70.0 L46.7 80.0"/><path pathLength="1" d="M50.0 66.7 L40.0 73.3"/><path pathLength="1" d="M48.2 62.3 L36.5 64.7"/><path pathLength="1" d="M48.2 57.7 L36.5 55.3"/><path pathLength="1" d="M50.0 53.3 L40.0 46.7"/><path pathLength="1" d="M53.3 50.0 L46.7 40.0"/><path pathLength="1" d="M57.7 48.2 L55.3 36.5"/><path pathLength="1" d="M62.3 48.2 L64.7 36.5"/><path pathLength="1" d="M66.7 50.0 L73.3 40.0"/><path pathLength="1" d="M70.0 53.3 L80.0 46.7"/><path pathLength="1" d="M71.8 57.7 L83.5 55.3"/><path class="acc" d="M60 54 C60.6 59.4 60.6 59.4 66 60 C60.6 60.6 60.6 60.6 60 66 C59.4 60.6 59.4 60.6 54 60 C59.4 59.4 59.4 59.4 60 54Z"/></svg><div class="ft"><h4>Do Bounties, Earn Crypto</h4><p>Find a 1000 bounties in your chat with Rei AI.</p></div></article>
+      </div>
+    </div>
+    <div class="pane members" data-id="members" role="tabpanel" id="panel-members" aria-labelledby="tab-members">
+      <div class="ptitle abs">Members</div>
+      
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Club members">
+        <button class="arw prev" aria-label="Previous member"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="track" id="track"></div>
+        <button class="arw next" aria-label="Next member"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="join">
+        <span class="cap">Membership · How to join</span>
+        <div class="steps2"><div><i>1</i>Guest list</div><div><i>2</i>Membership NFT</div><div><i>3</i>CV score 80+</div></div>
+        <button class="cta">Join waitlist</button>
+      </div>
+    </div>
+    <div class="pane ikigai" data-id="ikigai" role="tabpanel" id="panel-ikigai" aria-labelledby="tab-ikigai">
+      <div class="ptitle">Ikigai</div>
+      <div class="ik-head"><h3>Find meaning, so that you can find meaningful work.</h3></div>
+      <div class="ik">
+        <form class="ik-form" id="ikForm" novalidate>
+          <input aria-label="Telegram handle" name="telegramHandle" placeholder="@YourTelegramHandle" maxlength="25" autocomplete="off">
+          <input aria-label="What you love" name="whatYouLove" data-q="love" placeholder="what you love" maxlength="25" autocomplete="off">
+          <input aria-label="What the world needs" name="whatWorldNeeds" data-q="needs" placeholder="what the world needs" maxlength="25" autocomplete="off">
+          <input aria-label="What you can be paid for" name="whatPaidFor" data-q="paidFor" placeholder="what you can be paid for" maxlength="25" autocomplete="off">
+          <input aria-label="What you are good at" name="whatGoodAt" data-q="goodAt" placeholder="what you are good at" maxlength="25" autocomplete="off">
+          <p class="ik-err" id="ikErr"></p>
+          <button class="cta" type="submit" id="ikGo" disabled>Find my ikigai</button>
+        </form>
+        <div class="ik-result" id="ikResult" hidden>
+          <p class="ik-statement" id="ikStatement"></p>
+          <div class="acc" id="ikAcc">
+            <section class="ac"><button class="ac-h" aria-expanded="false">Your aligned ICPs<i></i></button><div class="ac-b"><div id="ikIcps"></div></div></section>
+            <section class="ac"><button class="ac-h" aria-expanded="false">Where this comes alive in Web3<i></i></button><div class="ac-b"><div id="ikArenas"></div></div></section>
+            <section class="ac"><button class="ac-h" aria-expanded="false">Live Web3 Jobs that match you<i></i></button><div class="ac-b"><div id="ikJobs"></div></div></section>
+          </div>
+          <div class="ik-actions"><button class="cta" id="ikDownload">Download card</button><button class="ghost" id="ikReset">Start over</button></div>
+        </div>
+        <div class="ik-diagram">
+          <svg viewBox="0 0 500 500" id="ikSvg" role="img" aria-label="Ikigai diagram"></svg>
+          <p class="ik-hint" id="ikHint">discover meaning through your <span class="ik-word" id="ikWord"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pane" data-id="events" role="tabpanel" id="panel-events" aria-labelledby="tab-events">
+        <div class="ptitle">Events</div>
+        <h3>Club events, IRL and online.</h3>
+        <div class="empty">No events announced yet. Members get the first invites. <br><br><button class="cta">Join waitlist</button></div>
+      </div>
+  </div>
+
+  <div class="right">
+    <div class="wl"><div class="cap">Club waitlist</div><div class="bar" id="bar"></div><span class="pill">Loading…</span></div>
+    <img class="logo" alt="Arubaito" src="/__l5e/assets-v1/e896f654-23f1-4082-b821-14bccfd3700a/homepage-logo.png" alt="Arubaito">
+    <div class="club"><span>Private Members Network Club</span><span>For Web3's Bluechips &amp; Changemakers</span></div>
+    <button class="enter">Enter Club</button>
+  </div>
+</section>
+
+
+
+
+<script type="module" src="/homepage/interactions.js"></script>
+</body>
+</html>

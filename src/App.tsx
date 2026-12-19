@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { WalletProvider } from "@/components/WalletProvider";
 import { EVMWalletProvider } from "@/components/EVMWalletProvider";
 import Index from "./pages/Index";
@@ -10,7 +10,6 @@ import Arubaito from "./pages/Arubaito";
 import Club from "./pages/Club";
 import Admin from "./pages/Admin";
 import Community from "./pages/Community";
-import IkigaiCard from "./pages/IkigaiCard";
 import TelegramRedirect from "./pages/TelegramRedirect";
 import Meaning from "./pages/Meaning";
 import NetworkSchool from "./pages/NetworkSchool";
@@ -37,7 +36,7 @@ const App = () => (
               <Route path="/admin" element={<Admin />} />
               <Route path="/community" element={<Community />} />
               <Route path="/meaning" element={<Meaning />} />
-              <Route path="/ikigai" element={<IkigaiCard />} />
+              <Route path="/ikigai" element={<Navigate to="/#ikigai" replace />} />
               <Route path="/ikigai/tg" element={<TelegramRedirect />} />
               <Route path="/ns" element={<NetworkSchool />} />
               <Route path="/guestlist" element={<GuestList />} />

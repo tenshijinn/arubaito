@@ -59,7 +59,7 @@ const Meaning: React.FC = () => {
         </p>
 
         {/* CTA */}
-        <Link to="/ikigai">
+        <Link to="/#ikigai">
           <Button
             className="px-10 py-3 text-base w-fit hover:opacity-90"
             style={{ fontFamily: 'Consolas, monospace', backgroundColor: '#ed565a', color: '#faf1e1', border: 'none' }}

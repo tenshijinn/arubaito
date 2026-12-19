@@ -1,2 +1,3 @@
 # Architecture
 - The homepage is the user's standalone HTML design in `public/homepage`, embedded by `src/pages/Index.tsx` to isolate its original CSS and canvas implementation from global styles. The parent owns app navigation and Lovable Cloud calls through an origin-and-source-validated message bridge; preserve the original document's visual design.
+- Homepage jobs data: `refresh-jobs` (user-supplied, kept verbatim) writes parts and the merged `jobs.json` to the private `jobs` bucket; managed schedules call `refresh-jobs-cron`, which verifies the scheduler and forwards one part per call with the `CRON_SECRET` header; the public `jobs-file` function serves only `jobs.json` and `logos/*.png`. Why: storage must stay private and the collector code must not be modified.

@@ -196,7 +196,7 @@ class ArubaitoGlobe extends HTMLElement {
 
   async loadData() {
     try {
-      this.data = window.ARUBAITO_JOBS || await (await fetch(this.getAttribute('src') || './jobs.json')).json();
+      this.data = await fetch(this.getAttribute('src') || './jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(() => window.ARUBAITO_JOBS);
     } catch (e) { this.$('.count').textContent = 'could not load jobs'; return; }
     const { jobs, companies, countries } = this.data;
     for (const j of jobs) {

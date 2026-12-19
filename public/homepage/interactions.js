@@ -1,3 +1,9 @@
+// Live jobs file first (same source as the globe); the snapshot in data.js is only a backup.
+let liveJobsPromise;
+function liveJobs() {
+  return liveJobsPromise ||= fetch(document.querySelector('arubaito-globe')?.getAttribute('src') || 'jobs.json')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(() => window.ARUBAITO_JOBS);
+}
 import './data.js';
 import './globe.js';
 
@@ -233,7 +239,7 @@ window.parent.postMessage({type:'arubaito:ready'}, location.origin);
     });
     // Top 5 live jobs from our feed that match the answers + the generated ICPs / arenas
     async function matchJobs(f, out) {
-      let d; try { d = window.ARUBAITO_JOBS || await (await fetch(document.querySelector('arubaito-globe')?.getAttribute('src') || 'jobs.json')).json(); } catch { return '<p class="empty-ac">Jobs feed unavailable right now.</p>'; }
+      let d; try { d = await liveJobs(); if (!d) throw 0; } catch { return '<p class="empty-ac">Jobs feed unavailable right now.</p>'; }
       const STOP = new Set('a an and the of for to in on at with by from your you are is be can that this who what where how my me our we it as or into about need needs needing seeking building teams team people world'.split(' '));
       const toks = t => (t || '').toLowerCase().split(/[^a-z0-9+#]+/).filter(w => w.length > 2 && !STOP.has(w));
       const strong = new Set([...toks(f.whatPaidFor), ...toks(f.whatGoodAt)]);                          // role-ish answers weigh most
@@ -269,7 +275,7 @@ window.parent.postMessage({type:'arubaito:ready'}, location.origin);
 
   // ── tagline typewriter fed by the live job data ───────────────────────────
   (async () => {
-    let d; try { d = window.ARUBAITO_JOBS || await (await fetch('jobs.json')).json(); } catch { return; }
+    let d; try { d = await liveJobs(); if (!d) throw 0; } catch { return; }
     const pairs = d.jobs.filter(j => j.t.length < 34 && d.companies[j.c] && !/open application|talent pool|general application|don.t see|future opportunit/i.test(j.t)).sort(() => Math.random() - .5).slice(0, 40).map(j => [d.companies[j.c].name.replace(/\s*\(.*\)/, ''), j.t]);
     const A = document.getElementById('tA'), B = document.getElementById('tB');
     const type = (el, s) => new Promise(r => { let i = 0; const t = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(t); r(); } }, 45); });

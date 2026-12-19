@@ -1,4 +1,4 @@
 # Current work
-- [x] Replace home with the exact uploaded tabbed design and isolate its styles.
-- [x] Connect club/waitlist navigation, the existing waitlist clock and Ikigai entry points.
-- [x] Check desktop/mobile tabs, globe filters, Ikigai results/download and navigation; commit changes.
+- [x] Update About copy and add Features tab buttons without changing the supplied design.
+- [x] Centre member cards, collapse joining steps, and make Ikigai fields transparent.
+- [x] Verify tab changes and navigation at desktop and the user's viewport; save changes.

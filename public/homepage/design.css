@@ -71,13 +71,13 @@
   .mani.open .mani-more>div{opacity:1;transition-delay:.12s}
 
   /* ── members: side-scrolling member cards ── */
-  .pane.members{justify-content:center;align-items:center;gap:18px}
+  .pane.members{align-items:center;overflow:auto}
   .mem-head{text-align:center}
   .mem-head h3{margin:0 auto 14px}
-  .carousel{position:relative;width:100%;max-width:420px}
-  .track{position:relative;display:grid;justify-items:center;padding:6px 0 14px;cursor:grab;touch-action:pan-y}
+  .carousel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 72px);max-width:420px}
+  .track{position:relative;display:grid;justify-items:center;padding:6px 0;cursor:grab;touch-action:pan-y}
   .track.drag{cursor:grabbing}
-  .mcard{grid-area:1/1;width:300px;background:#181818;color:#efe2c9;border-radius:30px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:14px;
+  .mcard{grid-area:1/1;width:clamp(180px,calc((100dvh - 240px)*.65),300px);max-width:100%;background:#181818;color:#efe2c9;border-radius:30px;padding:10px 10px 14px;display:flex;flex-direction:column;gap:14px;
     opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);filter:blur(4px);
     transition:opacity .5s ease,transform .6s cubic-bezier(.22,.9,.2,1),filter .5s ease,visibility 0s .6s;box-shadow:0 14px 40px rgba(40,28,12,.18);user-select:none}
   .mcard.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .55s ease .08s,transform .65s cubic-bezier(.22,.9,.2,1) .08s,filter .5s ease .08s,visibility 0s}
@@ -101,7 +101,7 @@
   .arw:hover{opacity:1}
   .arw.prev{left:-6px}.arw.next{right:-6px}
   .arw.prev:hover{transform:translateX(-2px)}.arw.next:hover{transform:translateX(2px)}
-  .dots{display:flex;gap:6px;justify-content:center}
+  .dots{position:absolute;top:100%;left:0;right:0;display:flex;gap:6px;justify-content:center}
   .dots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(24,24,24,.2);cursor:pointer;transition:background .2s,width .3s}
   .dots button.on{background:var(--ag-ink);width:18px;border-radius:3px}
 
@@ -110,10 +110,10 @@
   .ik-head h3{margin-bottom:8px}
   .ik{flex:1;display:grid;grid-template-columns:minmax(190px,230px) 1fr;gap:28px;align-items:center;min-height:0}
   .ik-form{display:flex;flex-direction:column;gap:10px}
-  .ik-form input{font:inherit;font-size:13px;color:var(--ag-ink);background:rgba(255,255,255,.38);border:0;border-radius:12px;padding:12px 14px;outline:0;
+  .ik-form input{font:inherit;font-size:13px;color:var(--ag-ink);background:transparent;border:0;border-radius:12px;padding:12px 14px;outline:0;
     box-shadow:0 0 0 1px rgba(24,24,24,.10) inset;transition:box-shadow .2s,background .2s}
   .ik-form input::placeholder{color:rgba(24,24,24,.42)}
-  .ik-form input:focus{background:rgba(255,255,255,.6);box-shadow:0 0 0 1.5px rgba(237,86,90,.55) inset}
+  .ik-form input:focus{background:transparent;box-shadow:0 0 0 1.5px rgba(237,86,90,.55) inset}
   .ik-form input.bad{box-shadow:0 0 0 1.5px #ed565a inset}
   .ik-err{color:#c2453f;font-size:11.5px;min-height:1em;margin:0}
   .ik-form .cta:disabled{opacity:.35;cursor:default}
@@ -180,8 +180,12 @@
   .ft .cta.mini{margin-top:12px}
   @media (max-width:900px){ .fgrid{grid-template-columns:1fr} .fbox.wide{flex-direction:column;align-items:flex-start} }
 
-  /* members: membership steps at the bottom */
-  .join{width:100%;max-width:520px;margin-top:8px;text-align:center}
+  /* members: compact joining dropdown below the centred carousel */
+  .join{position:absolute;bottom:14px;left:36px;right:36px;display:flex;justify-content:center;align-items:center;gap:12px;text-align:center}
+  .join-details{position:relative;min-width:0}
+  .join-details summary{cursor:pointer;list-style-position:inside}
+  .join-details .steps2{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 120px));padding:18px 10px;background:var(--c-members,#ebe2cf);border:1px solid rgba(24,24,24,.22);border-radius:14px;z-index:5}
+  .join-details .steps2::before{top:31px}
   .join .cap{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ag-muted)}
   .steps2{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 18px}
   .steps2::before{content:"";position:absolute;left:16.6%;right:16.6%;top:13px;height:1px;background:rgba(24,24,24,.18)}

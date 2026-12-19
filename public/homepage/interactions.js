@@ -114,7 +114,7 @@ window.addEventListener('message', e => {
 });
 const enterClub = () => window.parent.postMessage({type:'arubaito:navigate', path:'/arubaito'}, location.origin);
 document.querySelector('.enter').addEventListener('click', enterClub);
-document.querySelectorAll('.join .cta, .empty .cta').forEach(b => b.addEventListener('click', enterClub));
+document.querySelectorAll('.join .cta, .empty .cta, .feature-enter').forEach(b => b.addEventListener('click', enterClub));
 window.parent.postMessage({type:'arubaito:ready'}, location.origin);
 
   // ── about: "because $TICKER is hope" (same tokens + brand colours + 0.33s cadence as arubaito.app) ──

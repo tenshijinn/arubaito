@@ -8,6 +8,13 @@
       "when": 1797650675837,
       "tag": "0000_tighten_open_access_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797738822914,
+      "tag": "0001_pin_email_queue_function_search_path",
+      "breakpoints": true
     }
   ]
 }

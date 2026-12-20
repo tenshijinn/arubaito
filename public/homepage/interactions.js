@@ -7,7 +7,6 @@ function liveJobs() {
 import './data.js';
 import './globe.js';
 
-  const bar = document.getElementById('bar'); for (let i = 0; i < 20; i++) { const s = document.createElement('i'); bar.appendChild(s); }
 
   // ── filed sheets ──────────────────────────────────────────────────────────
   // Every tab belongs to its own full-height sheet. Sheets behind the open one peek out
@@ -105,17 +104,6 @@ window.addEventListener('message', e => {
   if (d.type === 'arubaito:select-tab') {
     const i = tabs.findIndex(t => t.dataset.id === d.tab);
     if (i >= 0 && i !== active) open(i);
-  }
-  if (d.type === 'arubaito:clock') {
-    const c = d.clock, pill = document.querySelector('.wl .pill');
-    if (c.loading) { pill.textContent = 'Loading…'; return; }
-    const seconds = c.state === 'open' ? c.signupWindowRemaining : c.timeRemaining;
-    const days = Math.floor(seconds / 86400), hours = Math.floor(seconds % 86400 / 3600), minutes = Math.floor(seconds % 3600 / 60);
-    const time = [days ? days + 'd' : '', hours ? hours + 'h' : '', minutes + 'm'].filter(Boolean).join(' ');
-    const progress = Math.min(100, Math.max(0, c.progress));
-    [...bar.children].forEach((s,i) => s.classList.toggle('f', i < Math.round(progress / 5)));
-    pill.textContent = c.state === 'open' ? 'Registration open | ' + time + ' left' : c.state === 'closed' ? 'Registration closed' : Math.round(progress) + '% | ≈ ' + time;
-    pill.title = c.blocksRemaining.toLocaleString() + ' blocks remaining';
   }
 });
 const enterClub = () => window.parent.postMessage({type:'arubaito:navigate', path:'/arubaito'}, location.origin);
@@ -273,15 +261,3 @@ window.parent.postMessage({type:'arubaito:ready'}, location.origin);
     draw(); valid();
   })();
 
-  // ── tagline typewriter fed by the live job data ───────────────────────────
-  (async () => {
-    let d; try { d = await liveJobs(); if (!d) throw 0; } catch { return; }
-    const pairs = d.jobs.filter(j => j.t.length < 34 && d.companies[j.c] && !/open application|talent pool|general application|don.t see|future opportunit/i.test(j.t)).sort(() => Math.random() - .5).slice(0, 40).map(j => [d.companies[j.c].name.replace(/\s*\(.*\)/, ''), j.t]);
-    const A = document.getElementById('tA'), B = document.getElementById('tB');
-    const type = (el, s) => new Promise(r => { let i = 0; const t = setInterval(() => { el.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(t); r(); } }, 45); });
-    const wipe = el => new Promise(r => { const t = setInterval(() => { el.textContent = el.textContent.slice(0, -1); if (!el.textContent) { clearInterval(t); r(); } }, 18); });
-    for (let k = 0; ; k = (k + 1) % pairs.length) {
-      await type(A, pairs[k][0]); await type(B, pairs[k][1]);
-      await new Promise(r => setTimeout(r, 2600)); await wipe(B); await wipe(A);
-    }
-  })();

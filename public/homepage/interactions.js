@@ -7,6 +7,7 @@ function liveJobs() {
 import './data.js';
 import './globe.js';
 
+  const bar = document.getElementById('bar'); for (let i = 0; i < 20; i++) { const s = document.createElement('i'); bar.appendChild(s); }
 
   // ── filed sheets ──────────────────────────────────────────────────────────
   // Every tab belongs to its own full-height sheet. Sheets behind the open one peek out
@@ -104,6 +105,17 @@ window.addEventListener('message', e => {
   if (d.type === 'arubaito:select-tab') {
     const i = tabs.findIndex(t => t.dataset.id === d.tab);
     if (i >= 0 && i !== active) open(i);
+  }
+  if (d.type === 'arubaito:clock') {
+    const c = d.clock, pill = document.querySelector('.wl .pill');
+    if (c.loading) { pill.textContent = 'Loading…'; return; }
+    const seconds = c.state === 'open' ? c.signupWindowRemaining : c.timeRemaining;
+    const days = Math.floor(seconds / 86400), hours = Math.floor(seconds % 86400 / 3600), minutes = Math.floor(seconds % 3600 / 60);
+    const time = [days ? days + 'd' : '', hours ? hours + 'h' : '', minutes + 'm'].filter(Boolean).join(' ');
+    const progress = Math.min(100, Math.max(0, c.progress));
+    [...bar.children].forEach((s,i) => s.classList.toggle('f', i < Math.round(progress / 5)));
+    pill.textContent = c.state === 'open' ? 'Registration open | ' + time + ' left' : c.state === 'closed' ? 'Registration closed' : Math.round(progress) + '% | ≈ ' + time;
+    pill.title = c.blocksRemaining.toLocaleString() + ' blocks remaining';
   }
 });
 const enterClub = () => window.parent.postMessage({type:'arubaito:navigate', path:'/arubaito'}, location.origin);
